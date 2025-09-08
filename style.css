@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1 {
+  text-align: center;
+  color: #2d3436;
+  font-size: 2.5rem;
+  margin-bottom: 1rem; /* space below title */
+}
+
+body {
+  background: linear-gradient(135deg, #74b9ff, #81ecec);
+  font-family: "Poppins", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* ✅ align from top */
+  align-items: center;
+  padding: 2rem 1rem;           /* ✅ add breathing space */
+}
+
+/* Game container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(90vw, 500px);
+}
+
+/* 3x3 grid board */
+.game {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  background: #fff8dc;
+  border-radius: 1rem;
+  padding: 0.8rem;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Game boxes */
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  border: none;
+  border-radius: 0.8rem;
+  background: #ffffc7;
+  font-size: clamp(2rem, 8vmin, 4rem);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.box:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* Player colors */
+.o { color: #1e90ff; } /* Blue O */
+.x { color: #e63946; } /* Red X */
+
+/* Pop animation */
+.pop {
+  animation: pop 0.3s ease;
+}
+@keyframes pop {
+  0%   { transform: scale(0); opacity: 0; }
+  70%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* Winner highlight */
+.winner {
+  background: #ffdd57 !important;
+  animation: glow 1s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 10px #ffdd57; }
+  to   { box-shadow: 0 0 25px #ffdd57; }
+}
+
+/* Buttons */
+#reset-button,
+#new-button {
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 2rem;
+  background: linear-gradient(135deg, #b0413e, #922f2c);
+  color: white;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s, background 0.3s;
+  display: block;             /* ✅ force button to be block */
+  margin-left: auto;          /* ✅ center horizontally */
+  margin-right: auto;
+}
+#reset-button:hover,
+#new-button:hover {
+  background: linear-gradient(135deg, #922f2c, #b0413e);
+  transform: scale(1.05);
+}
+
+/* Winner message */
+#message {
+  color: #2d3436;
+  font-size: clamp(1.2rem, 5vmin, 2.2rem);
+  font-weight: bold;
+  margin-top: 1rem;
+}
+.msg-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  top: 0;
+  width: 10px;
+  height: 20px;
+  opacity: 0.9;
+  animation: fall 3s linear forwards;
+  z-index: 9999;
+  border-radius: 2px;
+}
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .game { gap: 0.5rem; padding: 0.5rem; }
+  .box { font-size: clamp(1.8rem, 12vmin, 3rem); }
+}
